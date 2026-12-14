@@ -108,7 +108,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #423e3e; outline-offs
     u.searchParams.set('utm_campaign', 'knopki'); u.searchParams.set('utm_content', b.schet.replace('links-', ''));
     return u.toString();
   }
-  /* нажатие записывается в конструктор pf-go в фоне, сама ссылка от него не зависит */
+  /* нажатие записывается в конструктор pf-go в фоне, сама ссылка от него не зависит.
+     Соединяемся заранее и при возврате на страницу: на телефоне сразу открывается приложение, и долгий запрос мог не успеть */
+  function soedinit() { if (!document.hidden) try { fetch('https://pf-go.petflat-pro.workers.dev/robots.txt', { mode: 'no-cors', credentials: 'omit', cache: 'no-store' }).catch(function () {}); } catch (e) {} }
+  soedinit(); document.addEventListener('visibilitychange', soedinit);
   function schitat(row, b) {
     if (!b.schet) return;
     function go() { try { fetch('https://pf-go.petflat-pro.workers.dev/' + b.schet, { redirect: 'manual', keepalive: true, credentials: 'omit', cache: 'no-store' }).catch(function () {}); } catch (e) {} }
