@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Flat</title>
+<meta name="robots" content="noindex">
+<script>
+/* Несуществующий адрес открывает лендинг: на github.io это папка репозитория, на своём домене - главная */
+var papka = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+location.replace(papka + location.hash);
+</script>
+</head>
+<body></body>
+</html>
